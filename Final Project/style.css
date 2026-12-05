@@ -114,7 +114,6 @@ body {
     margin: 0;
 }
 
-/* Breaks the carousel out to 92vw wide, centered over your narrow article column */
 .coverflow-wrapper {
   width: 92vw;
   max-width: 1200px;
@@ -147,7 +146,6 @@ body {
   transform-style: preserve-3d;
 }
 
-/* Center highlighted card */
 .coverflow-card.active {
   transform: translateX(0) scale(1) rotateY(0deg);
   z-index: 3;
@@ -155,7 +153,6 @@ body {
   border: 2px solid #AB1100;
 }
 
-/* Left angled card extending into left margin */
 .coverflow-card.prev {
   transform: translateX(-68%) scale(0.8) rotateY(30deg);
   z-index: 2;
@@ -163,7 +160,6 @@ body {
   cursor: pointer;
 }
 
-/* Right angled card extending into right margin */
 .coverflow-card.next {
   transform: translateX(68%) scale(0.8) rotateY(-30deg);
   z-index: 2;
@@ -171,7 +167,6 @@ body {
   cursor: pointer;
 }
 
-/* Click-shield so clicking side cards brings them to center */
 .card-shield {
   position: absolute;
   inset: 0;
@@ -183,8 +178,26 @@ body {
   display: none;
 }
 
-/* Mobile & Tablet responsiveness */
+.article-title,
+.feature-breakout,
+.byline-box {
+  display: block;
+  width: 85vw;
+  max-width: 1050px;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.byline-box {
+  text-align: left;
+}
+
 @media (max-width: 992px) {
+  .article-title,
+  .feature-breakout {
+    width: 92vw;
+  }
   .coverflow-wrapper {
     width: 96vw;
   }
@@ -213,3 +226,4 @@ body {
     transform: translateX(22%) scale(0.8) rotateY(-18deg);
   }
 }
+
