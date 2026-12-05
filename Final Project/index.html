@@ -43,8 +43,7 @@
           <span><i>Original reporting by <a class="byline-link" href="https://cnsmaryland.org">Sam Gauntt, Capital News Service | June 30, 2025</a></i></span>
           <p class="mb-0 fst-italic">Redesign and multimedia by Hafsa Siddiqi | December 2026</p>
           </div>
-
-
+          
         </header>
 
 
@@ -113,10 +112,20 @@
                   <div class="card-shield"></div>
                   <iframe title="National Policy Landscape: 78% of U.S. Jurisdictions Restrict School Phones" aria-label="Pie Chart" id="datawrapper-chart-4WyFf" src="https://datawrapper.dwcdn.net/4WyFf/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="479" data-external="1"></iframe>
                 </div>
-                
 
-                
-            
+                <div class="coverflow-card prev" data-index="2">
+                  <div class="card-shield"></div>
+                  <iframe title="Beyond the Withdrawal: Positive Relief Outweighs Phone Anxiety" aria-label="Stacked Bars" id="datawrapper-chart-tYHOy" src="https://datawrapper.dwcdn.net/tYHOy/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="303" data-external="1"></iframe>
+                </div>
+              </div>
+             <div class="coverflow-controls d-flex justify-content-center align-items-center mt-3">
+              <div class="cf-dots d-flex gap-2">
+                <button type="button" class="cf-dot active" data-index="0" aria-label="Chart 1: Classroom Reality"></button>
+                <button type="button" class="cf-dot" data-index="1" aria-label="Chart 2: National Policy Landscape"></button>
+                <button type="button" class="cf-dot" data-index="2" aria-label="Chart 3: Beyond the Withdrawal"></button>
+              </div>
+            </div>
+            </section>
             
             <p>Extensive cellphone use during the day has a “direct correlation with a decline in mental health,” said Annette Anderson, the deputy director of the Johns Hopkins University Center for Safe and Healthy Schools.</p>
             <p>“We also know that cellphone use late into the evening has a disruptive factor in our young people getting enough sleep and then being attentive enough in the morning,” Anderson said.</p>
@@ -155,6 +164,56 @@
 <footer class="footer">
   <p>© 2026 JOUR652 News. All rights reserved. </p>
 </footer>
- 
+
+<script>
+  const cards = document.querySelectorAll('.coverflow-card');
+  const dots = document.querySelectorAll('.cf-dot');
+  let current = 0;
+
+  function updateCarousel(index) {
+    current = (index + cards.length) % cards.length;
+    const prevIndex = (current - 1 + cards.length) % cards.length;
+    const nextIndex = (current + 1) % cards.length;
+
+    cards.forEach((card, i) => {
+      card.classList.remove('active', 'prev', 'next');
+      if (i === current) card.classList.add('active');
+      else if (i === prevIndex) card.classList.add('prev');
+      else if (i === nextIndex) card.classList.add('next');
+    });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+    });
+  }
+
+  cards.forEach((card, i) => {
+    card.addEventListener('click', () => {
+      if (i !== current) updateCarousel(i);
+    });
+  });
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => updateCarousel(i));
+  });
+
+  document.getElementById('cf-prev').addEventListener('click', () => updateCarousel(current - 1));
+  document.getElementById('cf-next').addEventListener('click', () => updateCarousel(current + 1));
+
+  // Datawrapper responsive iframe height listener
+  window.addEventListener('message', function(e) {
+    if (e.data['datawrapper-height'] !== void 0) {
+      var iframes = document.querySelectorAll('iframe');
+      for (var id in e.data['datawrapper-height']) {
+        for (var r = 0, i; i = iframes[r]; r++) {
+          if (i.contentWindow === e.source) {
+            i.style.height = e.data['datawrapper-height'][id] + 'px';
+          }
+        }
+      }
+    }
+  });
+</script>
+
 </body>
 </html>
