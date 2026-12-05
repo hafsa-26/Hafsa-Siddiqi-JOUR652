@@ -1,0 +1,97 @@
+body {
+    font-family: 'Epilogue', sans-serif;
+    background: #e0cfb4;
+    padding-top: 10vh; 
+}
+
+.banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10vh;
+    z-index: 1000; 
+
+    background-image: linear-gradient(rgba(243, 205, 102, 0.75), rgba(237, 66, 66, 0.75)), url("Maryland Flag .jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding-left: 20px;
+    padding-right: 20px;
+    box-sizing: border-box;
+}
+
+.banner-title {
+    color: white;
+    font-family: "Fraunces", serif;
+    font-size: 50px;
+    font-weight: 600; /* Removed 'px' */
+    text-align: center;
+    line-height: 10vh;
+}
+
+.figure-caption {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-top: 0.5rem;
+}
+
+
+.article-title,
+.article-body h2 {
+  font-family: 'Fraunces', serif;
+  color: #AB1100;
+}
+
+.article-body h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 3rem;
+  margin-bottom: 1.25rem;
+}
+
+.article-body p {
+  font-family: 'Epilogue', sans-serif;
+  color: #333333;
+  line-height: 1.85;
+  margin-bottom: 1.75rem;
+  letter-spacing: 0.01em;
+}
+
+.custom-quote {
+  border-color: #AB1100 !important;
+  color: #AB1100; 
+  margin: 2rem 0;
+}
+
+.byline-link {
+  text-decoration: none;
+  color:#333333;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.byline-link:hover {
+  color: #AB1100;
+  text-decoration: underline;
+}
+
+
+
+.footer {
+   width: 100%;
+   background-color: brown; 
+   padding: 20px 0;
+   text-align: center;
+   margin-top: 50px;
+}
+
+.footer p{
+    color: #ffffff;
+    font-family: "Fraunces", serif;
+    font-size: 15px;
+    margin: 0;
+}
