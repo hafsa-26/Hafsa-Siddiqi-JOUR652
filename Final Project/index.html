@@ -118,12 +118,6 @@
                   <iframe title="Beyond the Withdrawal: Positive Relief Outweighs Phone Anxiety" aria-label="Stacked Bars" id="datawrapper-chart-tYHOy" src="https://datawrapper.dwcdn.net/tYHOy/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="303" data-external="1"></iframe>
                 </div>
               </div>
-             <div class="coverflow-controls d-flex justify-content-center align-items-center mt-3">
-              <div class="cf-dots d-flex gap-2">
-                <button type="button" class="cf-dot active" data-index="0" aria-label="Chart 1: Classroom Reality"></button>
-                <button type="button" class="cf-dot" data-index="1" aria-label="Chart 2: National Policy Landscape"></button>
-                <button type="button" class="cf-dot" data-index="2" aria-label="Chart 3: Beyond the Withdrawal"></button>
-              </div>
             </div>
             </section>
             
@@ -197,10 +191,6 @@
     dot.addEventListener('click', () => updateCarousel(i));
   });
 
-  document.getElementById('cf-prev').addEventListener('click', () => updateCarousel(current - 1));
-  document.getElementById('cf-next').addEventListener('click', () => updateCarousel(current + 1));
-
-  // Datawrapper responsive iframe height listener
   window.addEventListener('message', function(e) {
     if (e.data['datawrapper-height'] !== void 0) {
       var iframes = document.querySelectorAll('iframe');

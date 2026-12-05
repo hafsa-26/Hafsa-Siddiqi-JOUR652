@@ -114,17 +114,22 @@ body {
     margin: 0;
 }
 
+/* Breaks the carousel out to 92vw wide, centered over your narrow article column */
 .coverflow-wrapper {
-  width: 100%;
-  overflow-x: clip;
-  padding: 1rem 0;
+  width: 92vw;
+  max-width: 1200px;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: visible;
+  padding: 1.5rem 0;
 }
 
 .coverflow-stage {
   position: relative;
   width: 100%;
   height: 540px;
-  perspective: 1200px;
+  perspective: 1400px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -132,16 +137,17 @@ body {
 
 .coverflow-card {
   position: absolute;
-  width: 76%;
-  max-width: 580px;
+  width: 52%;
+  max-width: 600px;
   background: #ffffff;
   border-radius: 12px;
   padding: 18px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
   transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.55s ease;
   transform-style: preserve-3d;
 }
 
+/* Center highlighted card */
 .coverflow-card.active {
   transform: translateX(0) scale(1) rotateY(0deg);
   z-index: 3;
@@ -149,20 +155,23 @@ body {
   border: 2px solid #AB1100;
 }
 
+/* Left angled card extending into left margin */
 .coverflow-card.prev {
-  transform: translateX(-56%) scale(0.76) rotateY(32deg);
+  transform: translateX(-68%) scale(0.8) rotateY(30deg);
   z-index: 2;
-  opacity: 0.72;
+  opacity: 0.78;
   cursor: pointer;
 }
 
+/* Right angled card extending into right margin */
 .coverflow-card.next {
-  transform: translateX(56%) scale(0.76) rotateY(-32deg);
+  transform: translateX(68%) scale(0.8) rotateY(-30deg);
   z-index: 2;
-  opacity: 0.72;
+  opacity: 0.78;
   cursor: pointer;
 }
 
+/* Click-shield so clicking side cards brings them to center */
 .card-shield {
   position: absolute;
   inset: 0;
@@ -174,48 +183,33 @@ body {
   display: none;
 }
 
-.cf-btn {
-  background-color: #AB1100;
-  color: #ffffff;
-  border: none;
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-family: 'Epilogue', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: opacity 0.2s ease;
+/* Mobile & Tablet responsiveness */
+@media (max-width: 992px) {
+  .coverflow-wrapper {
+    width: 96vw;
+  }
+  .coverflow-card {
+    width: 72%;
+  }
+  .coverflow-card.prev {
+    transform: translateX(-42%) scale(0.78) rotateY(24deg);
+  }
+  .coverflow-card.next {
+    transform: translateX(42%) scale(0.78) rotateY(-24deg);
+  }
 }
 
-.cf-btn:hover {
-  opacity: 0.85;
-}
-
-.cf-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  border: none;
-  background-color: rgba(171, 17, 0, 0.25);
-  padding: 0;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.cf-dot.active {
-  background-color: #AB1100;
-  transform: scale(1.25);
-}
-
-@media (max-width: 768px) {
+@media (max-width: 576px) {
   .coverflow-stage {
     height: 560px;
   }
   .coverflow-card {
-    width: 88%;
+    width: 86%;
   }
   .coverflow-card.prev {
-    transform: translateX(-34%) scale(0.78) rotateY(22deg);
+    transform: translateX(-22%) scale(0.8) rotateY(18deg);
   }
   .coverflow-card.next {
-    transform: translateX(34%) scale(0.78) rotateY(-22deg);
+    transform: translateX(22%) scale(0.8) rotateY(-18deg);
   }
 }
