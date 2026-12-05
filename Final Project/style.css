@@ -97,6 +97,22 @@ body {
   text-decoration: underline;
 }
 
+.back-to-the-top-btn{
+    font-family: 'Epilogue', sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    color: black;
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: all 0.05s ease-in-out;
+}
+
+.back-to-the-top-btn:hover {
+    color: #AB1100;
+    cursor: pointer;
+}
 
 
 .footer {
