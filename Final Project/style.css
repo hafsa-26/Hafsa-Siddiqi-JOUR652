@@ -38,6 +38,15 @@ body {
   margin-top: 0.5rem;
 }
 
+.article-title {
+  font-family: 'Fraunces', serif;
+  color: #AB1100;
+  font-size: clamp(2.1rem, 4vw, 3.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
 
 .article-title,
 .article-body h2 {
@@ -194,6 +203,15 @@ body {
   display: none;
 }
 
+.kicker {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: white;
+}
+
 .article-title,
 .feature-breakout,
 .byline-box {
@@ -205,13 +223,34 @@ body {
   transform: translateX(-50%);
 }
 
+.title-sub {
+  font-weight: 400;
+  font-style: italic;
+  color: #333333;
+}
+
 .byline-box {
   text-align: left;
 }
 
+.gif-banner-crop {
+  width: 100%;
+  height: 300px; /* Controls the panoramic banner height—adjust between 240px and 340px to taste */
+  overflow: hidden;
+  position: relative;
+}
+
+.gif-banner-crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%; /* Adjust percentage (0% = top row, 50% = middle, 100% = bottom) to frame your favorite row of hands */
+}
+
 @media (max-width: 992px) {
   .article-title,
-  .feature-breakout {
+  .feature-breakout,
+  .byline-box {
     width: 92vw;
   }
   .coverflow-wrapper {
@@ -225,6 +264,12 @@ body {
   }
   .coverflow-card.next {
     transform: translateX(42%) scale(0.78) rotateY(-24deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .gif-banner-crop {
+    height: 200px; /* Slightly shorter on mobile screens */
   }
 }
 
