@@ -62,10 +62,28 @@ body {
 }
 
 .custom-quote {
-  border-color: #AB1100 !important;
-  color: #AB1100; 
-  margin: 2rem 0;
+  color: #AB1100;
+  margin: 2.5rem auto;
+  padding: 1.5rem 1rem;
+  border-top: 2px solid #AB1100;    
+  border-bottom: 2px solid #AB1100;
 }
+
+.custom-quote p {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  color: #AB1100;
+  line-height: 1.45;
+  margin-bottom: 0.75rem;
+}
+
+.quote-attribution {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333333;
+}
+
 
 .byline-link {
   text-decoration: none;
